@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Feedback Form</title>
+</head>
+<body>
+  <h1>Send Feedback</h1>
+  <form onsubmit="return handleSubmit()">
+    <input id="email" type="email" placeholder="Enter your email" />
+    <button type="submit">Send</button>
+  </form>
+  <p id="status"></p>
+
+  <script>
+    function handleSubmit() {
+      const emailInput = document.getElementById("emial"); // Bug 1: typo "emial" instead of "email"
+      const status = document.getElementById("status");
+      if (!emailInput.value.trim()) {
+        status.textContent = "Please enter an email.";
+        return false;
+      }
+      status.textContent = "Submitted!";
+      return false;
+    }
+  </script>
+</body>
+</html>

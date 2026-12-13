@@ -6,19 +6,19 @@
 </head>
 <body>
   <h1>Send Feedback</h1>
-  <form onsubmit="return handleSubmit()">
+  <form onsubmit="handleSubmit(event)">
     <input id="email" type="email" placeholder="Enter your email" />
     <button type="submit">Send</button>
   </form>
   <p id="status"></p>
 
   <script>
-    function handleSubmit() {
+    function handleSubmit(event) { {
       const emailInput = document.getElementById("emial");
       const status = document.getElementById("status");
       if (!emailInput.value.trim()) {
-        status.textContent = "Please enter an email.";
-        return false;
+        status.textContent = "Please enter an email."; event.preventDefault();;
+        event.preventDefault(); return false;
       }
       status.textContent = "Submitted!";
       return false;

@@ -6,19 +6,21 @@
 </head>
 <body>
   <h1>Send Feedback</h1>
-  <form onsubmit="handleSubmit(event)">
+  <form onsubmit="return handleSubmit()">
     <input id="email" type="email" placeholder="Enter your email" />
+    <textarea id="message" placeholder="Enter your feedback"></textarea>
     <button type="submit">Send</button>
   </form>
   <p id="status"></p>
 
   <script>
-    function handleSubmit(event) { {
-      const emailInput = document.getElementById("emial");
+    function handleSubmit() {
+      const emailInput = document.getElementById("email");
+      const messageInput = document.getElementById("message");
       const status = document.getElementById("status");
-      if (!emailInput.value.trim()) {
-        status.textContent = "Please enter an email."; event.preventDefault();;
-        event.preventDefault(); return false;
+      if (!emailInput.value.trim() && !messageInput.value.trim()) {
+        status.textContent = "Please enter both email and feedback message.";
+        return false;
       }
       status.textContent = "Submitted!";
       return false;

@@ -18,7 +18,7 @@
       const emailInput = document.getElementById("email");
       const messageInput = document.getElementById("message");
       const status = document.getElementById("status");
-      if (!emailInput.value.trim() && !messageInput.value.trim()) {
+      if (!emailInput.value.trim() || !messageInput.value.trim()) {
         status.textContent = "Please enter both email and feedback message.";
         return false;
       }
